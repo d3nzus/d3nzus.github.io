@@ -9,9 +9,16 @@ const projects: Project[] = [
     tags: ["rust"],
   },
   {
+    name: "Framyr",
+    description: "An imperative DSL for building HTML from GUI components, written in Rust.",
+    image: "",
+    gitLink: "https://github.com/Romyr05/cmsc124-Interpreter",
+    tags: ["rust"],
+  },
+  {
     name: "d3nzus.github.io",
     description: "A personal website built with React and TypeScript.",
-    image: "/favicon.svg",
+    image: "/project-images/d3nzus-github.png",
     gitLink: "https://github.com/d3nzus/d3nzus.github.io",
     pageLink: "https://d3nzus.github.io/",
     tags: ["typescript", "react", "vite", "tailwind"],

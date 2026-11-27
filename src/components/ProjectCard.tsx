@@ -6,13 +6,15 @@ const actionClass =
 function ProjectCard({ project }: { project: Project }) {
   return (
     <div className="bg-gray-500 rounded-4xl w-[90%] sm:w-3/4 h-fit mx-auto p-5 sm:p-7 my-10 flex flex-col sm:flex-row items-center sm:items-start justify-start gap-4">
-      <img
-        src={project.image}
-        alt=""
-        loading="lazy"
-        decoding="async"
-        className="h-32 w-32 shrink-0 object-cover"
-      />
+      {project.image && (
+        <img
+          src={project.image}
+          alt=""
+          loading="lazy"
+          decoding="async"
+          className="h-32 w-32 shrink-0 object-cover"
+        />
+      )}
       <div className="flex flex-col w-full">
         <h3 className="text-xl text-white mt-4 text-center sm:text-left">
           {project.name}
