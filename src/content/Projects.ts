@@ -11,7 +11,8 @@ const projects: Project[] = [
   {
     name: "Framyr",
     description: "An imperative DSL for building HTML from GUI components, written in Rust.",
-    image: "",
+    image: "/project-images/framyr.png",
+    pageLink: "https://framyr.vercel.app",
     gitLink: "https://github.com/Romyr05/cmsc124-Interpreter",
     tags: ["rust"],
   },
