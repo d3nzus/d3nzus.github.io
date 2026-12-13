@@ -1,58 +1,78 @@
-import Line from "../components/Line";
+import {
+  siC, siCss, siDotnet, siFigma, siGithub, siHtml5, siIntel, siLinux, siMysql,
+  siNestjs, siNextdotjs, siOpenjdk, siPython, siReact, siRust, siScikitlearn,
+  siSupabase, siTailwindcss, siTypescript, siVite,
+} from "simple-icons";
+import { Arrow, BrandIcon } from "../components/Icons";
 import Socials from "../components/Socials";
+import "../styles/intro.css";
+
+const technologies = {
+  Languages: [
+    siTypescript, siRust, siHtml5, { path: siCss.path, title: "CSS3" }, siPython, siC,
+    { path: siDotnet.path, title: "C#" }, { path: siOpenjdk.path, title: "Java" },
+    { path: siMysql.path, title: "SQL" }, { path: siIntel.path, title: "x86 Assembly" },
+  ],
+  "Frameworks & Libraries": [
+    siReact, siNextdotjs, siNestjs, siVite, siTailwindcss,
+    { path: siPython.path, title: "Tkinter" }, siScikitlearn,
+  ],
+  Tools: [siFigma, siGithub, siSupabase, { path: siLinux.path, title: "WSL" }],
+};
 
 function IntroBlock() {
   return (
-    <section aria-labelledby="intro-title" className="container mx-auto relative">
-
-      <div className="my-4 flex flex-col md:flex-row-reverse gap-6 items-center md:items-start">
-
-        <picture className="w-40 sm:w-56 md:w-2/5 h-auto z-0 shrink-0 relative animate-fade-in">
+    <section aria-labelledby="intro-title">
+      <div className="hero wrap">
+        <picture className="portrait">
           <source
             type="image/webp"
             srcSet="/portrait-320.webp 320w, /portrait-480.webp 480w, /portrait-640.webp 640w, /portrait-960.webp 960w, /portrait-1146.webp 1146w"
-            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 37vw, (min-width: 640px) 224px, 160px"
+            sizes="(min-width: 1500px) 700px, (min-width: 800px) 47vw, (min-width: 520px) 480px, 94vw"
           />
           <img
             src="/portrait-960.png"
             alt="Portrait of Renz Frederick P. Bañas"
-            width={1146}
-            height={1382}
+            width="1146"
+            height="1382"
             fetchPriority="high"
             decoding="async"
-            className="block w-full h-auto pointer-events-none"
           />
         </picture>
-
-        <div className="flex flex-col relative w-full md:w-3/5">
-          <h1 id="intro-title" className="text-3xl sm:text-4xl md:text-5xl font-bold text-white -my-1 text-center md:text-left">
-            RENZ FREDERICK P. BAÑAS
-          </h1>
-          <p className="text-lg text-gray-400 -my-1 text-center md:text-left">
-            Student Web Designer/Developer
+        <h1 id="intro-title">Renz <span>Banas</span></h1>
+        <div className="hero-role">
+          <p className="location">
+            <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+              <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+              <circle cx="12" cy="10" r="2.75" />
+            </svg>
+            Iloilo City, Philippines
           </p>
-          <br />
-
-          <div className="text-base text-white text-justify w-full wrap-anywhere h-fit leading-5">
-            I am Renz, a student studying Computer Science at the University of
-            the Philippines - Visayas. I am someone who’s passionate when it
-            comes to accessible and open-source technologies and the belief that
-            computer science as a field should be used for the benefit and
-            perpetuation of the human race.
-            <br /> <br />
-            As a student developer, I push myself to create tools that not only
-            function as intended but are easy, convenient and fun for the user.
-            I hope to continue learning and honing my skills moving forward.
-            <br /> <br />
-            <p className="text-lg text-gray-400 mt-1.25 text-center m-3 animate-pulse">
-              "Full-stack development for the people, by the people."
-            </p>
-            <Socials />
-            <Line />
-          </div>
+          <p className="role">Software <br />Developer</p>
+          <Socials />
         </div>
-
+        <div className="hero-bio">
+          <p>
+            I'm Renz. I care about building accessible, open-source technology and using computer science to benefit people.
+          </p>
+          <a className="button" href="#projects">
+            View projects <span><Arrow className="arrow-down" /></span>
+          </a>
+        </div>
       </div>
+      <section className="technologies wrap" aria-label="Technologies I use">
+        {Object.entries(technologies).map(([category, items]) => (
+          <div className="tech-group" key={category}>
+            <h2>{category}</h2>
+            <ul className="tech-list">
+              {items.map(({ title, path }) => (
+                <li key={title}><BrandIcon path={path} />{title}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
     </section>
   );
 }

@@ -1,41 +1,35 @@
-import Project from "../types";
+import type Project from "../types";
 
-const projects: Project[] = [
+export const projects: Project[] = [
   {
     name: "FiatLux",
-    description: "A Rust CLI that scaffolds new projects from reusable YAML blueprints.",
+    description: "A command-line tool that sets up new projects from reusable YAML blueprints.",
     image: "/project-images/fiatlux.png",
     gitLink: "https://github.com/d3nzus/fiatlux",
-    tags: ["rust"],
+    tags: ["Rust"],
   },
   {
     name: "Framyr",
-    description: "An imperative DSL for building HTML from GUI components.",
+    description: "A programming language for building HTML pages from interface components.",
     image: "/project-images/framyr.png",
     pageLink: "https://framyr.vercel.app",
     gitLink: "https://github.com/Romyr05/cmsc124-Interpreter",
-    tags: ["rust"],
-  },
-  {
-    name: "d3nzus.github.io",
-    description: "A personal website built with React and TypeScript.",
-    image: "/project-images/d3nzus-github.png",
-    gitLink: "https://github.com/d3nzus/d3nzus.github.io",
-    pageLink: "https://d3nzus.github.io/",
-    tags: ["typescript", "react", "vite", "tailwind"],
+    tags: ["Rust"],
   },
   {
     name: "AniGuess",
-    description: "A browser-based anime guessing game with multiple gamemodes, a leaderboard system and user login.",
+    description: "An anime guessing game with multiple game modes, player accounts and leaderboards.",
     image: "/project-images/aniguess.png",
     gitLink: "https://github.com/dejely/Aniguess",
     pageLink: "https://aniguesser.vercel.app",
-    tags: ["typescript", "react", "vite", "supabase", "tailwind"],
+    tags: ["TypeScript", "React", "Vite", "Supabase", "Tailwind CSS"],
+  },
+  {
+    name: "d3nzus.github.io",
+    description: "My personal portfolio, where I share the projects I build and what I’m learning.",
+    image: "/project-images/portfolio.jpg",
+    gitLink: "https://github.com/d3nzus/d3nzus.github.io",
+    pageLink: "https://d3nzus.github.io/",
+    tags: ["TypeScript", "React", "Vite", "Tailwind CSS"],
   },
 ];
-
-function getProjects() {
-  return projects;
-}
-
-export { getProjects };

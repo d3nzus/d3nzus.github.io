@@ -3,16 +3,10 @@ import { isRouteErrorResponse, Link, useRouteError } from "react-router-dom";
 function ErrorLayout({ title, message }: { title: string; message: string }) {
   return (
     <main className="min-h-screen flex flex-col items-center justify-center px-6 text-center">
-      <p className="text-sm font-semibold uppercase tracking-widest text-[#8ab4ff]">
-        Renz Frederick P. Bañas
-      </p>
       <h1 className="mt-4 text-4xl font-bold text-white">{title}</h1>
-      <p className="mt-3 max-w-md text-gray-400">{message}</p>
-      <Link
-        to="/"
-        className="mt-8 inline-block rounded-lg bg-gray-700 px-4 py-2 text-white transition-colors hover:bg-gray-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-      >
-        Back home
+      <p className="mt-3 max-w-md">{message}</p>
+      <Link to="/" className="button mt-8">
+        Back home <span aria-hidden="true">←</span>
       </Link>
     </main>
   );

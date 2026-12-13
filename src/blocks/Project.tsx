@@ -1,62 +1,24 @@
-import { useCallback, useState, useMemo } from "react";
+import { Arrow } from "../components/Icons";
 import ProjectCard from "../components/ProjectCard";
-import { getProjects } from "../content/Projects";
+import { projects } from "../content/Projects";
+import "../styles/projects.css";
 
 function Project() {
-  const [projectIndex, setProjectIndex] = useState(0);
-  const projects = useMemo(() => getProjects(), []);
-
-  const nextProject = useCallback(() => {
-    setProjectIndex((prev) => (prev + 1) % projects.length);
-  }, [projects.length]);
-
-  const prevProject = useCallback(() => {
-    setProjectIndex((prev) => (prev - 1 + projects.length) % projects.length);
-  }, [projects.length]);
-
-
-  if (projects.length === 0) {
-    return (
-      <section aria-labelledby="projects-title" className="container mx-auto top-10 relative text-center text-white">
-        <h2 id="projects-title" className="text-4xl font-bold my-10">I'VE WORKED ON:</h2>
-        <p className="text-gray-400">No projects to show yet.</p>
-      </section>
-    );
-  }
-
   return (
-    <section aria-labelledby="projects-title" className="container mx-auto top-10 relative flex flex-col items-center justify-center">
-      <h2 id="projects-title" className="text-4xl font-bold text-white my-10 text-center">I'VE WORKED ON:</h2>
-
-      {/* key forces remount so a CSS entrance animation replays on every switch */}
-      <div key={projectIndex} className="w-full animate-fade-in">
-        <ProjectCard project={projects[projectIndex]} />
+    <section id="projects" aria-labelledby="projects-title" className="section wrap">
+      <div className="section-heading">
+        <div>
+          <h2 id="projects-title">Projects<span>:</span></h2>
+          <p>Stuff I'm proud of</p>
+        </div>
+        <a className="text-link" href="https://github.com/d3nzus?tab=repositories"
+          target="_blank" rel="noopener noreferrer">
+          More on GitHub <Arrow />
+        </a>
       </div>
-
-      <div className="flex items-center justify-center gap-1 mt-4">
-        <button
-          className="bg-gray-700 hover:bg-gray-600 transition-colors text-white text-base px-4 py-2 rounded-lg h-fit disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          id="projectPrev"
-          onClick={prevProject}
-          disabled={projects.length <= 1}
-          aria-label="Previous project"
-        >
-          Previous
-        </button>
-        <button
-          className="bg-gray-700 hover:bg-gray-600 transition-colors text-white text-base px-4 py-2 rounded-lg h-fit disabled:opacity-40 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          id="projectNext"
-          onClick={nextProject}
-          disabled={projects.length <= 1}
-          aria-label="Next project"
-        >
-          Next
-        </button>
+      <div className="grid gap-x-8 gap-y-14 md:grid-cols-2 lg:gap-y-20">
+        {projects.map((project) => <ProjectCard key={project.name} project={project} />)}
       </div>
-
-      <p className="text-gray-400 text-sm mt-3" aria-live="polite">
-        {projectIndex + 1} / {projects.length}
-      </p>
     </section>
   );
 }

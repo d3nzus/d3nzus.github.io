@@ -1,28 +1,31 @@
+import { useLayoutEffect } from "react";
+import Achievements from "../blocks/Achievements";
 import Education from "../blocks/Education";
 import IntroBlock from "../blocks/IntroBlock";
 import Project from "../blocks/Project";
 import Header from "../components/Header";
-import Achievements from "../blocks/Achievements";
+import { Arrow } from "../components/Icons";
 
 function Home() {
+  useLayoutEffect(() => {
+    // On a direct visit, the browser can look for the fragment before React renders it.
+    const target = window.location.hash.slice(1);
+    if (target) document.getElementById(target)?.scrollIntoView({ behavior: "instant" });
+  }, []);
+
   return (
-    <div className="min-h-screen w-full px-4 sm:px-6 md:w-11/12 lg:w-4/5 mx-auto">
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-black"
-      >
-        Skip to content
-      </a>
+    <div id="home">
+      <a href="#main" className="skip-link">Skip to content</a>
       <Header />
       <main id="main">
         <IntroBlock />
-        <Achievements />
         <Project />
+        <Achievements />
         <Education />
       </main>
-      <br/>
-      <footer className="container mx-auto py-8 text-center text-sm text-gray-400">
-        © 2026 Renz Frederick P. Bañas. Built with React, Vite, and Tailwind CSS.
+      <footer className="wrap footer-line">
+        <small>© {new Date().getFullYear()} Renz Frederick P. Bañas</small>
+        <a href="#home">Back to top <Arrow className="arrow-up" /></a>
       </footer>
     </div>
   );
