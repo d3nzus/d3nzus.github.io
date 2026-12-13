@@ -2,6 +2,7 @@ import { useLayoutEffect } from "react";
 import Achievements from "../blocks/Achievements";
 import Education from "../blocks/Education";
 import IntroBlock from "../blocks/IntroBlock";
+import LatestPost from "../blocks/LatestPost";
 import Project from "../blocks/Project";
 import Header from "../components/Header";
 import { Arrow } from "../components/Icons";
@@ -21,6 +22,7 @@ function Home() {
       <Header />
       <main id="main">
         <IntroBlock />
+        <LatestPost />
         <Project />
         <Achievements />
         <Education />

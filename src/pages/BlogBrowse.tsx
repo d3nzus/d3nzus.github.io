@@ -22,7 +22,7 @@ function BlogBrowse() {
       <main id="main" className="wrap blog-main">
         <div className="blog-hero">
           <h1>Blog<span>:</span></h1>
-          <p>Random thoughts of a 20 year old software developer</p>
+          <p>Random thoughts of an aspiring Software Engineer</p>
         </div>
         <section aria-label="All posts">
           {Posts.length === 0 ? (

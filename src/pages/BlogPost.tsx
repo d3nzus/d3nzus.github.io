@@ -46,7 +46,9 @@ function BlogPost() {
             <span aria-hidden="true">←</span> All posts
           </Link>
           <h1>{post.title}</h1>
+          <p>{post.short_description}</p>
           <p className="blog-date"><time>{post.date}</time></p>
+          
           {/* Content is authored locally in src/content/BlogEntries.ts. */}
           <div className="blog-content" dangerouslySetInnerHTML={{ __html: post.entry }} />
         </article>

@@ -1,3 +1,90 @@
+<!--
+1. Why I picked up Rust
+Give readers some context about your programming background.
+- What languages were you using before Rust?
+- What attracted you to it?
+- Was there a particular problem you wanted to solve?
+- What were your expectations going in?
+2. The first few weeks
+Capture what being a beginner felt like while you can still remember it.
+- First impressions of the syntax and tooling
+- Your first encounter with ownership and borrowing
+- Things that felt unnecessarily complicated
+- Your first working project
+- Any moments when you considered giving up
+3. When Rust started to click
+This could be the heart of the post.
+- When did ownership start making sense?
+- When did you stop fighting the compiler?
+- How did your approach to solving problems change?
+- What concepts took multiple attempts to understand?
+This would be a great place to show a small before-and-after code example from your own projects.
+4. What I've grown to love
+Pick the features that genuinely improved your experience.
+- Enums and pattern matching
+- Option and Result
+- Cargo and the tooling ecosystem
+- Compiler diagnostics
+- Traits and the type system
+- Confidence when refactoring
+- Performance and memory efficiency
+5. What still frustrates me
+Be honest here. Specific frustrations make a retrospective more interesting.
+- Compilation times
+- Lifetimes
+- Async Rust
+- Complex trait bounds
+- Dependency management
+- Situations where a seemingly simple task became complicated
+6. What I've actually built
+Ground your opinions in real projects.
+
+For each project, briefly cover the following.
+- What you built and why
+- Where Rust helped
+- Where Rust got in the way
+- What you would do differently today
+7. How Rust changed the way I program
+This is where you can take the post beyond Rust itself.
+- Do you think differently about data ownership?
+- Are you more deliberate about error handling?
+- Has Rust influenced how you write other languages?
+- Have you become more conscious of allocations, mutability, or program architecture?
+8. Was it worth it?
+Bring everything back to your original motivation.
+- Did Rust live up to your expectations?
+- Would you choose it for your next project?
+- When would you reach for another language?
+- Would you recommend learning Rust?
+- What do you still want to learn?
+-->
+
 <p> 
-Test content. Bla Bla Bla.
+At the early days of my programming journey, specifically high-school, I was always a high-level language kid.
+I bragged about being good at Python and JavaScript a lot. Not surprising as those languages are designed for 
+beginners specifically. However, as I got older and started getting more technical with my coding, the low-level
+languages started to get to me. I learned C and x86 Assembly in a college class, I tried recreating the minimal text
+editor kilo by following a tutorial and now I've gotten a new obsession, the Rust Programming Language.
+</p>
+
+<p>
+I really like Rust. As mentioned, I used to be a high-level language spammer and Rust feels high-level despite being a 
+low-level language. Which is crazy since I can't stand high-level syntax now. Recently, I was doing Game Dev on Godot and 
+tried GDScript and immediately discarded it for C#. I guess after 2 years using languages that make me manually allocate memory,
+garbage collection just fells wrong now (C# also has a garbage collector but its also like the best OOP language so I'm fine 
+with using it). That's why Rust feels so unique, a language where I don't need to stress about alloc and free but I still feel like I'm
+in control.
+</p>
+
+<p>
+I picked up Rust for my Design and Implementation of Languages class. Me and <a href="https://github.com/Romyr05">my pair</a> were assigned
+to design a language and build its interpreter with a language of our choice, and one of those choices was Rust. Naturally, I was curious. 
+I've already heard about Rust before and how it was slowly rising up to be one of the most-loved languages in world and this was my chance to
+find out what its deal is. So I learned the language using the <a href="https://doc.rust-lang.org/book/">Rust Lang book</a> and Exercism. You
+can check my solutions <a href="https://github.com/d3nzus/rust_practice">here</a>.
+</p>
+
+<p>
+Immediately, there was something I've never seen before. Rust doesn't use a garbage collection nor manual allocation but instead memory ownership.
+
 </p>
