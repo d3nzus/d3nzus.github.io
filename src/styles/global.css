@@ -133,9 +133,47 @@ h3 {
 .footer-line small { font-size: inherit; }
 .footer-line a { flex-shrink: 0; }
 
+.code_block {
+  position: relative;
+  max-width: 100%;
+  margin-block: 1.75rem;
+  padding: 1.15rem 1.35rem;
+  overflow-x: auto;
+  border: 1px solid #ffffff1f;
+  border-left: 2px solid #ff712f73;
+  border-radius: .85rem;
+  background: #0b0b0b;
+  box-shadow: inset 0 1px 0 #ffffff0d, 0 18px 40px -30px #000;
+  color: #e8e6e1;
+  font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: clamp(.82rem, 1.05vw, .95rem);
+  line-height: 1.7;
+  font-variant-ligatures: none;
+  tab-size: 4;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Neutralise the inline-code styling for markup nested in a block. */
+div.code_block pre,
+div.code_block code {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
+div.code_block pre {
+  overflow: visible;
+  white-space: pre;
+}
+
 @media (max-width: 799px) {
   .wrap { width: min(89%, 640px); }
   .footer-line { font-size: .85rem; }
+  .code_block { padding: 1rem 1.1rem; border-radius: .75rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

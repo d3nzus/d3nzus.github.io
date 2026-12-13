@@ -69,22 +69,95 @@ editor kilo by following a tutorial and now I've gotten a new obsession, the Rus
 
 <p>
 I really like Rust. As mentioned, I used to be a high-level language spammer and Rust feels high-level despite being a 
-low-level language. Which is crazy since I can't stand high-level syntax now. Recently, I was doing Game Dev on Godot and 
-tried GDScript and immediately discarded it for C#. I guess after 2 years using languages that make me manually allocate memory,
-garbage collection just fells wrong now (C# also has a garbage collector but its also like the best OOP language so I'm fine 
-with using it). That's why Rust feels so unique, a language where I don't need to stress about alloc and free but I still feel like I'm
-in control.
+low-level language. That’s a weird thing for me to say these days. I recently tried GDScript while making a game in Godot 
+and almost immediately switched to C#. After two years of managing memory by hand, letting a garbage collector take over 
+feels a little weird (Yes, C# also has a garbage collector too but its also like the best OOP language so it gets a pass). 
+That's why Rust feels so unique, I rarely have to think about where to put a free() call, and I still feel like I’m in control.
 </p>
 
 <p>
-I picked up Rust for my Design and Implementation of Languages class. Me and <a href="https://github.com/Romyr05">my pair</a> were assigned
+I picked up Rust for my Design and Implementation of Languages class. Me and <a href="https://github.com/Romyr05">my groupmate</a> were assigned
 to design a language and build its interpreter with a language of our choice, and one of those choices was Rust. Naturally, I was curious. 
 I've already heard about Rust before and how it was slowly rising up to be one of the most-loved languages in world and this was my chance to
-find out what its deal is. So I learned the language using the <a href="https://doc.rust-lang.org/book/">Rust Lang book</a> and Exercism. You
-can check my solutions <a href="https://github.com/d3nzus/rust_practice">here</a>.
+find out what the fuss is all about. So I learned the language using the <a href="https://doc.rust-lang.org/book/">Rust Lang book</a> and Exercism. You
+can check my solutions in <a href="https://github.com/d3nzus/rust_practice">this repo</a>.
 </p>
 
 <p>
-Immediately, there was something I've never seen before. Rust doesn't use a garbage collection nor manual allocation but instead memory ownership.
-
+Immediately, there was something I've never seen before. Rust doesn't use a garbage collection but instead memory ownership
+as its way of handling memory safety. This is also where its learning curve comes from. Take these two lines of Rust:
 </p>
+
+<div class="code_block">let s1 = String::from("hello");
+let s2 = s1; // ownership moves to s2; s1 is now invalid.
+</div>
+
+<p>
+That second line moves ownership of the string to s2. Try to print s1 afterward and the compiler will complain. When s2 goes 
+out of scope, assuming I haven’t moved the string again, Rust drops the string and frees its heap memory.
+The string still needs memory on the heap, but I don’t have to free it myself, and Rust doesn’t need a garbage collector to figure 
+out when it can go. If I just want a function to read my string, I can let it borrow the string by passing a reference. The borrow 
+checker makes sure the reference stays valid for as long as it’s used. Most of the time, I can leave the lifetimes implicit. Sometimes 
+I have to spell out how the lifetime of a reference a function returns relates to the lifetimes of its inputs.
+</p>
+
+<p>
+I get why people find that annoying. Personally, I’d much rather have the compiler complain now than spend an afternoon tracking down a dangling pointer.
+</p>
+
+<p>
+I also really like its error handling. There's a standard library enum called <code>Result<T, E></code> that's either <code>Ok(value)</code> or <code>Err(error)</code>. While it is annoying to
+extract the value out of the <code>Result</code> sometimes, its really nice how it encourages you to prepare for ANY malfunction. Rust is designed around developers who
+really want to maximize everything out of their software and rewards programmers who think about the smallest possible things.
+</p>
+
+<hr/>
+
+<p> I built two projects with Rust, so far. The first is my course requirement DSL, <b>Framyr</b>. </p>
+
+<img src="/project-images/framyr.png">
+
+<p> I had a blast with this project. My first hard-level exercism problem was writing an evaluator for a subset of the forth language so a lot of the solutions I came up with 
+for the problem ended up translating to my custom interpreter. I already had a grasp on how to break source code into tokens and evaluate expressions. That left me free 
+to think about questions like which variables should be visible in a given scope and how to update their values. Those were implemented in our language using the <code>RefCell</code> 
+smart pointer, another of Rust's native features. It lets you change the value inside the cell even when the binding itself is immutable. Rust calls this interior mutability.</p>
+
+<div class="code_block">let data = RefCell::new(5); // data pointer not mutable
+*data.borrow_mut() += 10; // mutate value data is pointing to
+</div>
+
+<p>
+You can check out Framyr through our <a src="https://framyr.vercel.app/">website</a> or our <a src="https://github.com/Romyr05/framyr">repository</a>.
+</p>
+
+<hr/>
+
+<p>
+My other project is a custom bootstrapper for projects called <b>FiatLux</b>. It's still a work in progress but I'm pretty proud of what I made so far.
+It parses .yaml files called blueprints that contain instructions on how to set up an environment so that you don't have to worry about dependencies or scaffolding.
+I envision it to have blueprints for some of the most commonly forked open-source repos in the world like Microsoft Powertoys so that anyone interested in contributing can
+just run <code>fl init ms_powertoys ..</code> and have the dev server for it up and ready to go. 
+</p>
+
+<img src="/project-images/fiatlux.png">
+
+<p>
+I made FiatLux using the clap crate with the <a src="https://rust-cli.github.io/book/index.html">Rust Command Line app guide</a>. Because its an app that handles the shell
+as well as the local files of the computer, I had to think carefully about what a blueprint should be allowed to do. That’s where the limits of Rust’s safety checks get 
+interesting. Result helps me deal with a command that fails. It can’t tell me whether FiatLux should have run that command in the first place.
+</p>
+
+<hr/>
+
+<p> Not everyone is a fan of the high-level features for a low-level language, however. Its understandable considering that Rust basically guides you through every unsafe
+situation like an overprotective parent and it can be annoying for some. I personally am having a blast with its safety nets and native features. And its a very pleasant 
+developer experience.
+</p>
+
+<p> Would I recommend Rust as a first low-level language, though? I’d probably suggest spending a little time with C first. Its the same reason I don't reccomend jumping into the React framework
+without touching a single code of HTML. You will not be able to appreciate the conveniences that Rust offer if you don't understand the problems its features address.</p>
+
+<p>Back in high school, I bragged about how good I was at Python and JavaScript. These days, I’m writing a whole blog post about how much I like a language that won’t let me print a string after 
+I’ve assigned it to another variable.</p>
+
+<p>Yeah, I get the hype now. Join the Rustaceans and let’s get rusty.</p>
