@@ -2,6 +2,8 @@ import App from "./App";
 import { createBrowserRouter } from "react-router-dom";
 import ErrorPage, { NotFound } from "../pages/ErrorPage";
 import Home from "../pages/Home";
+import BlogBrowse from "../pages/BlogBrowse";
+import BlogPost from "../pages/BlogPost";
 
 function restoreRedirect() {
   try {
@@ -25,6 +27,14 @@ const router = createBrowserRouter([
       {
         path: "/",
         element: <Home />,
+      },
+      {
+        path: "/posts",
+        element: <BlogBrowse />,
+      },
+      {
+        path: "/posts/:slug",
+        element: <BlogPost />,
       },
       {
         path: "*",

@@ -1,4 +1,4 @@
-import type Project from "../types";
+import type { Project } from "../types";
 import { Arrow } from "./Icons";
 
 function ProjectCard({ project }: { project: Project }) {

@@ -39,7 +39,7 @@ function IntroBlock() {
             decoding="async"
           />
         </picture>
-        <h1 id="intro-title">Renz <span>Banas</span></h1>
+        <h1 id="intro-title">Renz <span>Bañas</span></h1>
         <div className="hero-role">
           <p className="location">
             <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"

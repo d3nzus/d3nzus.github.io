@@ -1,0 +1,268 @@
+.blog-page {
+  position: relative;
+  isolation: isolate;
+  container: site / inline-size;
+}
+
+/* Post thumbnail blended from the top of the page into the page background. */
+.blog-post-bg {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  height: min(74vh, 680px);
+  background-position: center 30%;
+  background-size: cover;
+  opacity: .5;
+  pointer-events: none;
+  mask-image: linear-gradient(to bottom, #0009, #000 20%, transparent 90%);
+  -webkit-mask-image: linear-gradient(to bottom, #0009, #000 20%, transparent 90%);
+}
+
+.site-header nav a[aria-current="page"] {
+  color: var(--primary);
+}
+
+.blog-main {
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(4rem, 7vw, 6rem);
+}
+
+/* Browse header */
+.blog-hero {
+  max-width: 46rem;
+  margin-bottom: clamp(2.25rem, 4.5vw, 3.5rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+  border-bottom: 1px solid var(--rule);
+}
+
+.eyebrow {
+  margin-bottom: .85rem;
+  color: var(--orange);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.blog-hero h1 {
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  font-weight: 500;
+  letter-spacing: -.06em;
+  line-height: .95;
+}
+
+.blog-hero p:last-child {
+  max-width: 42ch;
+  margin-top: 1.25rem;
+}
+
+/* Post cards */
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: clamp(1rem, 2.5vw, 2rem);
+}
+
+.blog-grid li {
+  display: flex;
+}
+
+.blog-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: clamp(1.25rem, 2.5vw, 1.85rem);
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+  background: #ffffff06;
+  transition: border-color 180ms, background-color 180ms, transform 180ms;
+}
+
+.blog-card:hover,
+.blog-card:focus-within {
+  border-color: var(--orange);
+  background: #ffffff0a;
+  transform: translateY(-2px);
+}
+
+.blog-date {
+  color: var(--orange);
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+
+.blog-card h3 {
+  margin-block: .4rem .3rem;
+  font-size: clamp(1.3rem, 1.9vw, 1.6rem);
+  line-height: 1.2;
+}
+
+.blog-card-link {
+  color: var(--primary);
+}
+
+/* Stretch the title link over the whole card, still a single tab stop. */
+.blog-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.blog-card-summary {
+  font-size: 1rem;
+}
+
+.blog-more {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  margin-top: auto;
+  padding-top: 1.35rem;
+  color: var(--primary);
+  font-weight: 550;
+  letter-spacing: -.015em;
+}
+
+.blog-more svg {
+  width: 17px;
+  color: var(--orange);
+}
+
+.blog-empty {
+  padding-block: 3rem;
+  border: 1px dashed var(--rule);
+  border-radius: 1rem;
+  text-align: center;
+}
+
+/* Single post */
+.blog-post {
+  max-width: 46rem;
+  margin-inline: auto;
+  padding-block: clamp(2rem, 5vw, 4rem) clamp(4rem, 7vw, 6rem);
+}
+
+.blog-back {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  min-height: 44px;
+  margin-bottom: .75rem;
+  font-weight: 550;
+  letter-spacing: -.015em;
+}
+
+.blog-back span {
+  color: var(--orange);
+}
+
+.blog-post h1 {
+  font-size: clamp(2.2rem, 6vw, 3.8rem);
+  font-weight: 520;
+  letter-spacing: -.05em;
+  line-height: 1.05;
+  text-wrap: balance;
+}
+
+.blog-post > .blog-date {
+  margin-top: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Rendered entry HTML */
+.blog-content {
+  margin-top: 2rem;
+}
+
+.blog-content > * + * {
+  margin-top: 1.25rem;
+}
+
+.blog-content h2 {
+  margin-top: 2.5rem;
+  font-size: clamp(1.7rem, 3.2vw, 2.3rem);
+  line-height: 1.15;
+}
+
+.blog-content h3 {
+  margin-top: 2rem;
+  font-size: clamp(1.35rem, 2.4vw, 1.65rem);
+}
+
+.blog-content a {
+  color: var(--orange);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.blog-content ul,
+.blog-content ol {
+  padding-left: 1.4rem;
+  color: var(--secondary);
+  font-size: clamp(1rem, 1.25vw, 1.15rem);
+  line-height: 1.65;
+}
+
+.blog-content ul { list-style: disc; }
+.blog-content ol { list-style: decimal; }
+
+.blog-content li + li {
+  margin-top: .4rem;
+}
+
+.blog-content img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--rule);
+  border-radius: 1rem;
+}
+
+.blog-content blockquote {
+  padding-left: 1.25rem;
+  border-left: 3px solid var(--orange);
+  font-style: italic;
+}
+
+.blog-content code {
+  padding: .15em .4em;
+  border-radius: .35rem;
+  background: #ffffff12;
+  font-size: .92em;
+}
+
+.blog-content pre {
+  overflow-x: auto;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: .85rem;
+  background: #0d0d0d;
+}
+
+.blog-content pre code {
+  padding: 0;
+  background: none;
+}
+
+.blog-content hr {
+  border-color: var(--rule);
+}
+
+@container site (width < 50rem) {
+  .blog-hero h1 {
+    font-size: clamp(2.8rem, 14vw, 4.5rem);
+  }
+
+  .blog-post-bg {
+    height: min(56vh, 420px);
+  }
+
+  .blog-card:hover,
+  .blog-card:focus-within {
+    transform: none;
+  }
+}

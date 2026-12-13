@@ -1,4 +1,4 @@
-type Project = {
+export type Project = {
   name: string;
   description: string;
   image: string;
@@ -7,4 +7,11 @@ type Project = {
   tags: string[];
 };
 
-export default Project;
+export type BlogEntry = {
+  display_img: string;
+  title: string;
+  date: string;
+  short_description: string; // displayed on the blog browse card
+  entry: string; // intended to be in HTML
+};
+

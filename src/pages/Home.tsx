@@ -8,9 +8,11 @@ import { Arrow } from "../components/Icons";
 
 function Home() {
   useLayoutEffect(() => {
+    document.title = "Renz Frederick P. Bañas — Student Web Developer";
     // On a direct visit, the browser can look for the fragment before React renders it.
     const target = window.location.hash.slice(1);
     if (target) document.getElementById(target)?.scrollIntoView({ behavior: "instant" });
+    else window.scrollTo({ top: 0, behavior: "instant" });
   }, []);
 
   return (
