@@ -2,6 +2,13 @@ import type { Project } from "../types";
 
 export const projects: Project[] = [
   {
+    name: "better-clone",
+    description: "An enhanced git clone workflow that automates setup steps for you",
+    image: "/project-images/better-clone.gif",
+    gitLink: "https://github.com/d3nzus/better-clone",
+    tags: ["Rust"],
+  },
+  {
     name: "FiatLux",
     description: "A command-line tool that sets up new projects from reusable YAML blueprints.",
     image: "/project-images/fiatlux.png",
