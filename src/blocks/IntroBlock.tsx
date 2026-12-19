@@ -3,6 +3,7 @@ import {
   siNestjs, siNextdotjs, siOpenjdk, siPython, siReact, siRust, siScikitlearn,
   siSupabase, siTailwindcss, siTypescript, siVite,
 } from "simple-icons";
+import HeroNet from "../components/HeroNet";
 import { Arrow, BrandIcon } from "../components/Icons";
 import Socials from "../components/Socials";
 import "../styles/intro.css";
@@ -23,6 +24,7 @@ const technologies = {
 function IntroBlock() {
   return (
     <section aria-labelledby="intro-title">
+      <HeroNet />
       <div className="hero wrap">
         <picture className="portrait">
           <source
