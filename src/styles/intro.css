@@ -50,18 +50,25 @@
 }
 
 #home::before, #home::after, .hero-net {
-  content: "";
   position: absolute;
   z-index: -1;
   inset: 0 0 auto;
   height: clamp(600px, 52vw, 780px);
   pointer-events: none;
+}
+
+#home::before, #home::after {
+  content: "";
   mask-image: linear-gradient(black 55%, transparent);
 }
 
-.hero-net {
+.hero-net, .portrait {
   overflow: hidden;
-  mask-image: linear-gradient(#0005, #000b 20%, #0006 40%, #0007 65%, transparent);
+  mask-image: linear-gradient(black 38%, #000e 50%, #0005 72%, transparent 95%);
+}
+
+.hero-net canvas {
+  mask-image: linear-gradient(#0005, #000b 20%, #0006 40%);
 }
 
 #home::before {
@@ -88,8 +95,6 @@
   transform: translateX(-50%);
   width: 53.3%;
   z-index: -1;
-  overflow: hidden;
-  mask-image: linear-gradient(black 38%, #000e 50%, #0005 72%, transparent 95%);
 }
 
 .portrait img {
@@ -338,7 +343,7 @@
     animation: hero-menu-in .3s cubic-bezier(.16, 1, .3, 1) both;
   }
   .site-header nav a { min-height: 50px; }
-  #home::before, #home::after, .hero-net { height: min(107vw, 540px); }
+  #home::before, #home::after { height: min(107vw, 540px); }
   #home::before {
     background: radial-gradient(ellipse 60% 65% at 47% 54%, #904323, #342922 63%, transparent);
   }
@@ -354,12 +359,20 @@
   }
 
   .hero::before { width: 100%; min-height: min(56cqw, 280px); }
+  .hero-net, .portrait {
+    mask-image: linear-gradient(black 44%, transparent 96%);
+  }
+
+  .hero-net {
+    /* Include the header and the portrait's 10px overlap above the hero. */
+    height: calc(2rem + 44px - 10px + min(89cqw * .9, 448px));
+  }
+
   .portrait {
     top: -10px;
     height: min(90cqw, 448px);
     width: min(105%, 480px);
     left: 46%;
-    mask-image: linear-gradient(black 44%, transparent 96%);
   }
 
   .hero h1 { width: calc(100% + .075em); margin: 0 0 2rem -.075em; }
